@@ -1,0 +1,299 @@
+{
+  "selected_features": [
+    "amount",
+    "foreign_transaction",
+    "location_mismatch",
+    "device_trust_score"
+  ],
+  "n_mfs": 2,
+  "test_size": 0.2,
+  "training_majority_to_minority_ratio": 5.0,
+  "noise_std_fraction": 0.15,
+  "missing_fraction": 0.1,
+  "clean": {
+    "name": "Clean test set",
+    "accuracy": 0.961,
+    "balanced_accuracy": 0.8489001692047378,
+    "precision": 0.2391304347826087,
+    "recall": 0.7333333333333333,
+    "f1": 0.36065573770491804,
+    "roc_auc": 0.9598646362098139,
+    "average_precision": 0.31575187207191235,
+    "confusion_matrix": [
+      [
+        1900,
+        70
+      ],
+      [
+        8,
+        22
+      ]
+    ]
+  },
+  "noisy": {
+    "name": "Noisy test set",
+    "accuracy": 0.957,
+    "balanced_accuracy": 0.8304568527918781,
+    "precision": 0.21428571428571427,
+    "recall": 0.7,
+    "f1": 0.328125,
+    "roc_auc": 0.9555837563451777,
+    "average_precision": 0.2759032827558875,
+    "confusion_matrix": [
+      [
+        1893,
+        77
+      ],
+      [
+        9,
+        21
+      ]
+    ]
+  },
+  "missing": {
+    "name": "Missing-value test set",
+    "accuracy": 0.966,
+    "balanced_accuracy": 0.8021996615905245,
+    "precision": 0.25,
+    "recall": 0.6333333333333333,
+    "f1": 0.3584905660377358,
+    "roc_auc": 0.9276226734348562,
+    "average_precision": 0.22999861457518936,
+    "confusion_matrix": [
+      [
+        1913,
+        57
+      ],
+      [
+        11,
+        19
+      ]
+    ]
+  },
+  "rule_summary": [
+    {
+      "rule_key": [
+        1,
+        1,
+        1,
+        0
+      ],
+      "rule_text": "IF amount is high AND foreign_transaction is high AND location_mismatch is high AND device_trust_score is low",
+      "support": 5,
+      "actual_fraud_rate": 0.6,
+      "predicted_fraud_rate": 1.0,
+      "avg_predicted_fraud_probability": 0.9682228664700634,
+      "then_interpretation": "THEN likely fraud"
+    },
+    {
+      "rule_key": [
+        0,
+        1,
+        1,
+        0
+      ],
+      "rule_text": "IF amount is low AND foreign_transaction is high AND location_mismatch is high AND device_trust_score is low",
+      "support": 4,
+      "actual_fraud_rate": 0.75,
+      "predicted_fraud_rate": 1.0,
+      "avg_predicted_fraud_probability": 0.9341301207516635,
+      "then_interpretation": "THEN likely fraud"
+    },
+    {
+      "rule_key": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "rule_text": "IF amount is high AND foreign_transaction is high AND location_mismatch is high AND device_trust_score is high",
+      "support": 10,
+      "actual_fraud_rate": 0.2,
+      "predicted_fraud_rate": 0.9,
+      "avg_predicted_fraud_probability": 0.8153485209150787,
+      "then_interpretation": "THEN likely fraud"
+    },
+    {
+      "rule_key": [
+        0,
+        1,
+        0,
+        0
+      ],
+      "rule_text": "IF amount is low AND foreign_transaction is high AND location_mismatch is low AND device_trust_score is low",
+      "support": 51,
+      "actual_fraud_rate": 0.09803921568627451,
+      "predicted_fraud_rate": 0.47058823529411764,
+      "avg_predicted_fraud_probability": 0.48924579285159625,
+      "then_interpretation": "THEN likely non-fraud"
+    },
+    {
+      "rule_key": [
+        1,
+        1,
+        0,
+        0
+      ],
+      "rule_text": "IF amount is high AND foreign_transaction is high AND location_mismatch is low AND device_trust_score is low",
+      "support": 38,
+      "actual_fraud_rate": 0.13157894736842105,
+      "predicted_fraud_rate": 0.3684210526315789,
+      "avg_predicted_fraud_probability": 0.47417204289231885,
+      "then_interpretation": "THEN likely non-fraud"
+    },
+    {
+      "rule_key": [
+        0,
+        0,
+        1,
+        0
+      ],
+      "rule_text": "IF amount is low AND foreign_transaction is low AND location_mismatch is high AND device_trust_score is low",
+      "support": 38,
+      "actual_fraud_rate": 0.15789473684210525,
+      "predicted_fraud_rate": 0.39473684210526316,
+      "avg_predicted_fraud_probability": 0.43091821182174866,
+      "then_interpretation": "THEN likely non-fraud"
+    },
+    {
+      "rule_key": [
+        1,
+        0,
+        1,
+        0
+      ],
+      "rule_text": "IF amount is high AND foreign_transaction is low AND location_mismatch is high AND device_trust_score is low",
+      "support": 37,
+      "actual_fraud_rate": 0.05405405405405406,
+      "predicted_fraud_rate": 0.32432432432432434,
+      "avg_predicted_fraud_probability": 0.3938607964284391,
+      "then_interpretation": "THEN likely non-fraud"
+    },
+    {
+      "rule_key": [
+        0,
+        1,
+        1,
+        1
+      ],
+      "rule_text": "IF amount is low AND foreign_transaction is high AND location_mismatch is high AND device_trust_score is high",
+      "support": 5,
+      "actual_fraud_rate": 0.0,
+      "predicted_fraud_rate": 0.2,
+      "avg_predicted_fraud_probability": 0.2371152268713672,
+      "then_interpretation": "THEN likely non-fraud"
+    },
+    {
+      "rule_key": [
+        1,
+        1,
+        0,
+        1
+      ],
+      "rule_text": "IF amount is high AND foreign_transaction is high AND location_mismatch is low AND device_trust_score is high",
+      "support": 44,
+      "actual_fraud_rate": 0.0,
+      "predicted_fraud_rate": 0.022727272727272728,
+      "avg_predicted_fraud_probability": 0.11710200617050179,
+      "then_interpretation": "THEN likely non-fraud"
+    },
+    {
+      "rule_key": [
+        1,
+        0,
+        0,
+        0
+      ],
+      "rule_text": "IF amount is high AND foreign_transaction is low AND location_mismatch is low AND device_trust_score is low",
+      "support": 458,
+      "actual_fraud_rate": 0.008733624454148471,
+      "predicted_fraud_rate": 0.013100436681222707,
+      "avg_predicted_fraud_probability": 0.09317580238521973,
+      "then_interpretation": "THEN likely non-fraud"
+    },
+    {
+      "rule_key": [
+        1,
+        0,
+        1,
+        1
+      ],
+      "rule_text": "IF amount is high AND foreign_transaction is low AND location_mismatch is high AND device_trust_score is high",
+      "support": 45,
+      "actual_fraud_rate": 0.0,
+      "predicted_fraud_rate": 0.022222222222222223,
+      "avg_predicted_fraud_probability": 0.08975154851196031,
+      "then_interpretation": "THEN likely non-fraud"
+    },
+    {
+      "rule_key": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "rule_text": "IF amount is low AND foreign_transaction is low AND location_mismatch is low AND device_trust_score is low",
+      "support": 433,
+      "actual_fraud_rate": 0.0,
+      "predicted_fraud_rate": 0.0,
+      "avg_predicted_fraud_probability": 0.08805087662065701,
+      "then_interpretation": "THEN likely non-fraud"
+    },
+    {
+      "rule_key": [
+        0,
+        0,
+        1,
+        1
+      ],
+      "rule_text": "IF amount is low AND foreign_transaction is low AND location_mismatch is high AND device_trust_score is high",
+      "support": 33,
+      "actual_fraud_rate": 0.0,
+      "predicted_fraud_rate": 0.0,
+      "avg_predicted_fraud_probability": 0.06671754791352748,
+      "then_interpretation": "THEN likely non-fraud"
+    },
+    {
+      "rule_key": [
+        0,
+        1,
+        0,
+        1
+      ],
+      "rule_text": "IF amount is low AND foreign_transaction is high AND location_mismatch is low AND device_trust_score is high",
+      "support": 33,
+      "actual_fraud_rate": 0.0,
+      "predicted_fraud_rate": 0.0,
+      "avg_predicted_fraud_probability": 0.01989494443378388,
+      "then_interpretation": "THEN likely non-fraud"
+    },
+    {
+      "rule_key": [
+        1,
+        0,
+        0,
+        1
+      ],
+      "rule_text": "IF amount is high AND foreign_transaction is low AND location_mismatch is low AND device_trust_score is high",
+      "support": 389,
+      "actual_fraud_rate": 0.0,
+      "predicted_fraud_rate": 0.0,
+      "avg_predicted_fraud_probability": 0.015144331536468221,
+      "then_interpretation": "THEN likely non-fraud"
+    },
+    {
+      "rule_key": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "rule_text": "IF amount is low AND foreign_transaction is low AND location_mismatch is low AND device_trust_score is high",
+      "support": 377,
+      "actual_fraud_rate": 0.0,
+      "predicted_fraud_rate": 0.0,
+      "avg_predicted_fraud_probability": 0.01121840745287095,
+      "then_interpretation": "THEN likely non-fraud"
+    }
+  ]
+}
